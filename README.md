@@ -8,17 +8,17 @@ I'm a security engineer with 5+ years of experience in detection engineering, th
 
 | Rule | ATT&CK | Tactic | Platform | Severity | Status |
 |---|---|---|---|---|---|
-| [LSASS Memory Dump via comsvcs.dll MiniDump](detections/endpoint/windows/lsass-dump-comsvcs-minidump.yml) | T1003.001 | Credential Access | Windows | High | Draft |
+| [LSASS Memory Dump via comsvcs.dll MiniDump](detections/endpoint/windows/lsass-dump-comsvcs-minidump.yml) | T1003.001 | Credential Access | Windows | High | Validated |
 | [Office Application Spawning Encoded PowerShell](detections/endpoint/windows/office-spawns-encoded-powershell.yml) | T1059.001, T1204.002 | Execution | Windows | High | Draft |
 | [Scheduled Task Created with User-Writable Path or Script Host](detections/endpoint/windows/schtasks-create-suspicious-action.yml) | T1053.005 | Persistence | Windows | Medium | Draft |
 | [macOS launchctl Loading a Job from a Temporary or Shared Path](detections/endpoint/macos/macos-launchctl-load-from-temp.yml) | T1543.001, T1543.004 | Persistence | macOS | Medium | Draft |
-| [Windows Event Log Cleared via wevtutil or PowerShell](detections/endpoint/windows/windows-event-log-cleared.yml) | T1070.001 | Defense Evasion | Windows | High | Draft |
-| [Windows Event Log Cleared (Security EID 1102 or System EID 104)](detections/endpoint/windows/windows-audit-log-cleared-event.yml) | T1070.001 | Defense Evasion | Windows | High | Draft |
+| [Windows Event Log Cleared via wevtutil or PowerShell](detections/endpoint/windows/windows-event-log-cleared.yml) | T1070.001 | Defense Evasion | Windows | High | Validated |
+| [Windows Event Log Cleared (Security EID 1102 or System EID 104)](detections/endpoint/windows/windows-audit-log-cleared-event.yml) | T1070.001 | Defense Evasion | Windows | High | Validated |
 | [AWS CloudTrail Logging Stopped or Modified](detections/cloud/aws/aws-cloudtrail-logging-disabled.yml) | T1562.008 | Defense Evasion | AWS | High | Draft |
 | [PsExec Service Installed on Host](detections/endpoint/windows/psexec-service-installed.yml) | T1021.002, T1569.002 | Lateral Movement | Windows | Medium | Draft |
-| [Volume Shadow Copies Deleted via vssadmin or wmic](detections/endpoint/windows/shadow-copy-deletion.yml) | T1490 | Impact | Windows | High | Draft |
+| [Volume Shadow Copies Deleted via vssadmin or wmic](detections/endpoint/windows/shadow-copy-deletion.yml) | T1490 | Impact | Windows | High | Validated |
 | [Microsoft Defender Real-Time Protection Disabled or Exclusions Added via PowerShell](detections/endpoint/windows/defender-tampering.yml) | T1562.001 | Defense Evasion | Windows | High | Draft |
-| [Local User Created or Added to Administrators Group via net.exe](detections/endpoint/windows/new-local-admin-account.yml) | T1136.001, T1098 | Persistence | Windows | Medium | Draft |
+| [Local User Created or Added to Administrators Group via net.exe](detections/endpoint/windows/new-local-admin-account.yml) | T1136.001, T1098 | Persistence | Windows | Medium | Validated |
 | [AWS Root Account Activity](detections/cloud/aws/aws-root-account-usage.yml) | T1078.004 | Initial Access / Persistence | AWS | High | Draft |
 | [AWS AdministratorAccess Policy Attached to User, Role or Group](detections/cloud/aws/aws-iam-administrator-policy-attached.yml) | T1098.003 | Privilege Escalation | AWS | High | Draft |
 | [AWS S3 Public Access Block Removed or Bucket ACL Opened to Everyone](detections/cloud/aws/aws-s3-public-access-exposure.yml) | T1530 (approximate) | Collection | AWS | High | Draft |

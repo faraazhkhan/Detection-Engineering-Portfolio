@@ -8,7 +8,7 @@
 | **Log source** | Windows process creation events with command-line logging |
 | **Required fields** | Image, CommandLine, ParentImage, User, OriginalFileName |
 | **Rule file** | [`new-local-admin-account.yml`](./new-local-admin-account.yml) |
-| **Status** | Draft. Not yet validated in a lab. |
+| **Status** | Validated (2026-11-26). Fired on the simulated technique in a lab. See Validation results. |
 
 ## What it detects
 Detects net.exe commands that create a local account or add one to the local Administrators group, a simple way for attackers to keep access to a host.
@@ -20,8 +20,6 @@ net.exe or net1.exe (matched by file name or `OriginalFileName`, so a renamed co
 
 ## How to test
 In an isolated Windows VM, run `net user testuser Passw0rd! /add` then `net localgroup administrators testuser /add`, and delete the account afterwards. Atomic Red Team has tests for T1136.001.
-
-Once validated, record the date, the tool used, and a sample of the matching event in the results section below.
 
 ## Expected false positives and tuning
 - Help desk or imaging scripts that create local accounts.
@@ -36,7 +34,19 @@ Accounts created through PowerShell (New-LocalUser) or the Windows API will not 
 - **No `net.exe` at all.** Accounts and group members can be created through Windows APIs (`NetUserAdd`, `NetLocalGroupAddMembers`), PowerShell (`New-LocalUser`, `Add-LocalGroupMember`) or WMI, none of which start `net.exe`. Security Event 4720 (a user account was created) and 4732 cover those. A companion rule on 4720 and 4732 is a good addition, as with the log-cleared rule.
 
 ## Validation results
-_Not yet run._
+**Validated on 2026-11-26** in the lab described in [docs/lab-setup.md](../../../docs/lab-setup.md). The commands below were run by hand in an elevated PowerShell session on the test VM. The Sysmon, System and Security logs were then exported and the rule was run against them with Chainsaw.
+
+| Test | Command | Result |
+|---|---|---|
+| Attack | `net user labtest <password> /add` | Fired on both `net.exe` and `net1.exe` |
+| Attack | `net localgroup administrators labtest /add` | Fired on both `net.exe` and `net1.exe` |
+| Cleanup | `net user labtest /delete` | No hit (the rule requires `/add`) |
+| Benign control | `net user` | No hit |
+| Benign control | `net localgroup administrators` (list members) | No hit |
+
+One typed command produces two matching events, because `net.exe` starts `net1.exe` to do the work. Deduplicate on host and parent process when alerting, or the same action looks like two.
+
+Not covered by this lab run: non-English group names, which are covered only by synthetic-event logic tests.
 
 ## References
 - https://attack.mitre.org/techniques/T1136/001/

@@ -8,7 +8,7 @@
 | **Log source** | Windows process creation events (Sysmon Event ID 1 or Security Event ID 4688 with command-line logging) |
 | **Required fields** | Image, CommandLine, ParentImage, User, OriginalFileName |
 | **Rule file** | [`shadow-copy-deletion.yml`](./shadow-copy-deletion.yml) |
-| **Status** | Draft. Not yet validated in a lab. |
+| **Status** | Validated (2026-11-26). Fired on the simulated technique in a lab. See Validation results. |
 
 ## What it detects
 Detects commands that delete Windows volume shadow copies, which ransomware operators run to stop victims from restoring files from backups.
@@ -24,8 +24,6 @@ All command-line matches use `contains|all`, so the keywords can appear in any o
 
 ## How to test
 In an isolated Windows VM, run `vssadmin delete shadows /all /quiet` (or the Atomic Red Team test for T1490). Never run this on a machine whose restore points you need.
-
-Once validated, record the date, the tool used, and a sample of the matching event in the results section below.
 
 ## Expected false positives and tuning
 - Backup or disk-cleanup software that removes old shadow copies.
@@ -47,7 +45,14 @@ Treat a hit as possible ransomware in progress until shown otherwise, because de
 - Not detecting is not the same as not happening. Pair this with backup-job failure alerts and monitoring of VSS service and storage events.
 
 ## Validation results
-_Not yet run._
+**Validated on 2026-11-26** in the lab described in [docs/lab-setup.md](../../../docs/lab-setup.md). The commands below were run by hand in an elevated PowerShell session on the test VM. The Sysmon, System and Security logs were then exported and the rule was run against them with Chainsaw.
+
+| Test | Command | Result |
+|---|---|---|
+| Attack | `vssadmin delete shadows /all /quiet` | Fired (1 hit), 2026-11-26 16:36:09 UTC. Image `C:\Windows\system32\vssadmin.exe` |
+| Benign control | `vssadmin list shadows` | No hit |
+
+The rule matches the process launch, so it fires whether or not any shadow copies existed on the VM.
 
 ## References
 - https://attack.mitre.org/techniques/T1490/

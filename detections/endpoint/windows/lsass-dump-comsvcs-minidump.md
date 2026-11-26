@@ -8,7 +8,7 @@
 | **Log source** | Windows process creation (Sysmon EID 1 or Security EID 4688 with command-line auditing) |
 | **Required fields** | Image, OriginalFileName, CommandLine |
 | **Rule file** | [`lsass-dump-comsvcs-minidump.yml`](./lsass-dump-comsvcs-minidump.yml) |
-| **Status** | Draft. Not yet validated in a lab. |
+| **Status** | Validated (2026-11-26). Fired on the simulated technique in a lab. See Validation results. |
 
 ## What it detects
 Detects rundll32 loading comsvcs.dll and calling its MiniDump export, by name or by ordinal 24, a living-off-the-land technique commonly used to dump LSASS memory and harvest credentials.
@@ -22,8 +22,6 @@ The command line normally carries the target's numeric process ID (for example `
 ## How to test
 Atomic Red Team T1003.001 includes a comsvcs.dll MiniDump test. List tests with `Invoke-AtomicTest T1003.001 -ShowDetailsBrief`. Run it only in an isolated lab VM.
 
-Once validated, record the date, the tool used, and a sample of the matching event in the results section below.
-
 ## Expected false positives and tuning
 - Rare. Administrators or support tools creating process dumps for troubleshooting.
 
@@ -33,7 +31,16 @@ Allow-list known admin hosts or the specific parent process of approved dump too
 Does not catch other dump methods (Task Manager, procdump, direct API calls). The `#24` match is a plain substring, so it can also match longer ordinals that start with 24 (for example `#240`); this is unlikely in practice but worth knowing. Attackers can also obfuscate the command line or call the export through other loaders. Pair with LSASS process-access detection (Sysmon EID 10).
 
 ## Validation results
-_Not yet run._
+**Validated on 2026-11-26** in the lab described in [docs/lab-setup.md](../../../docs/lab-setup.md). The commands below were run by hand in an elevated PowerShell session on the test VM. The Sysmon, System and Security logs were then exported and the rule was run against them with Chainsaw.
+
+| Test | Command | Result |
+|---|---|---|
+| Attack, run 1 | `rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump (Get-Process lsass).Id C:\lab\test.dmp full` from PowerShell | Fired, 2026-11-26 16:37:10 UTC. A dump file of about 55 MB was written |
+| Attack, run 2 | `rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump <pid> C:\lab\test2.dmp full` from cmd | Fired. A dump file of about 55 MB was written |
+
+PowerShell consumed the comma in run 1, so the logged command line was `comsvcs.dll MiniDump 676 ...`. The rule still matched, because it looks for `comsvcs` and `MiniDump` rather than the exact punctuation. Run 2 used cmd so the comma stayed, which is the form attackers normally use.
+
+Not covered by this lab run: the ordinal form (`#24`), which is covered only by synthetic-event logic tests. Defender had an exclusion on `C:\lab` for this test, so the run says nothing about whether Defender would block the dump on a normal host.
 
 ## References
 - https://attack.mitre.org/techniques/T1003/001/
