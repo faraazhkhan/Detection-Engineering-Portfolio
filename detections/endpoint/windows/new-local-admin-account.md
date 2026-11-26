@@ -43,6 +43,8 @@ Accounts created through PowerShell (New-LocalUser) or the Windows API will not 
 | Cleanup | `net user labtest /delete` | No hit (the rule requires `/add`) |
 | Benign control | `net user` | No hit |
 | Benign control | `net localgroup administrators` (list members) | No hit |
+| Benign control | `net localgroup users labuser /add` | No hit (Users group, not Administrators) |
+| Benign control | `net accounts` | No hit |
 
 One typed command produces two matching events, because `net.exe` starts `net1.exe` to do the work. Deduplicate on host and parent process when alerting, or the same action looks like two.
 

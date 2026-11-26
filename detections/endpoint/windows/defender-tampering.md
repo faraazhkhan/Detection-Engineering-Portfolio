@@ -8,7 +8,7 @@
 | **Log source** | Windows process creation events with command-line logging |
 | **Required fields** | Image, CommandLine, ParentImage, User, OriginalFileName |
 | **Rule file** | [`defender-tampering.yml`](./defender-tampering.yml) |
-| **Status** | Draft. Not yet validated in a lab. |
+| **Status** | Validated (2026-11-26). Fired on the simulated technique in a lab. See Validation results. |
 
 ## What it detects
 Detects PowerShell commands that turn off Microsoft Defender real-time monitoring or add scan exclusions, a common step before running malware.
@@ -26,8 +26,6 @@ The process must be PowerShell (`powershell.exe`, `pwsh.exe` or the ISE, matched
 ## How to test
 In an isolated Windows VM, run `Set-MpPreference -DisableRealtimeMonitoring $true` in an elevated PowerShell, then turn it back on. The Atomic Red Team tests for T1562.001 cover this.
 
-Once validated, record the date, the tool used, and a sample of the matching event in the results section below.
-
 ## Expected false positives and tuning
 - IT or security teams adding exclusions for approved software.
 - Software installers that add their own Defender exclusions.
@@ -41,7 +39,14 @@ Allow-list the deployment tool or admin accounts that legitimately manage exclus
 - The Defender log itself is a good backstop: Microsoft-Windows-Windows Defender/Operational Event 5001 (real-time protection disabled) and 5007 (configuration changed) fire whichever method was used.
 
 ## Validation results
-_Not yet run._
+**Validated on 2026-11-26** in the lab described in [docs/lab-setup.md](../../../docs/lab-setup.md). The commands below were run by hand in an elevated PowerShell session on the test VM. The Sysmon and System logs were then exported and the rule was run against them with Chainsaw.
+
+| Test | Command | Result |
+|---|---|---|
+| Attack | `powershell -c "Add-MpPreference -ExclusionPath C:\lab2"` | Fired, 2026-11-26 17:14:18 UTC |
+| Benign control | `powershell -c "Get-MpPreference"` | No hit (read only) |
+
+Not covered by this lab run: the `Set-MpPreference -Disable...` branch, which is covered only by synthetic-event logic tests. Cmdlets typed directly into an already-open PowerShell session create no new process, so they produce no process creation event. The commands used to set up the lab itself did not trigger this rule for that reason.
 
 ## References
 - https://attack.mitre.org/techniques/T1562/001/

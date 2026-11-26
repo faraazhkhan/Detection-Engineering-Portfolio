@@ -36,9 +36,13 @@ Does not catch other dump methods (Task Manager, procdump, direct API calls). Th
 | Test | Command | Result |
 |---|---|---|
 | Attack, run 1 | `rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump (Get-Process lsass).Id C:\lab\test.dmp full` from PowerShell | Fired, 2026-11-26 16:37:10 UTC. A dump file of about 55 MB was written |
-| Attack, run 2 | `rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump <pid> C:\lab\test2.dmp full` from cmd | Fired. A dump file of about 55 MB was written |
+| Attack, run 2 | `cmd /c "rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump <pid> C:\lab\test2.dmp full"` typed in PowerShell | Fired. A dump file of about 55 MB was written |
+| Attack, other process | `cmd /c "rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump <Notepad pid> C:\lab\notepad.dmp full"` | Fired. See the limitation below |
+| Benign control | `rundll32.exe shell32.dll,Control_RunDLL` | No hit |
 
-PowerShell consumed the comma in run 1, so the logged command line was `comsvcs.dll MiniDump 676 ...`. The rule still matched, because it looks for `comsvcs` and `MiniDump` rather than the exact punctuation. Run 2 used cmd so the comma stayed, which is the form attackers normally use.
+PowerShell consumed the comma in run 1, so the logged command line was `comsvcs.dll MiniDump 676 ...`. The rule still matched, because it looks for `comsvcs` and `MiniDump` rather than the exact punctuation. Run 2 passed the command through `cmd /c`, which started `cmd.exe` as an intermediate process, so the comma stayed. That is the form attackers normally use.
+
+The rule cannot tell which process is being dumped, because the command line holds only a PID. A MiniDump of Notepad matched too. Any hit is still worth checking, since dumping a process this way is unusual.
 
 Not covered by this lab run: the ordinal form (`#24`), which is covered only by synthetic-event logic tests. Defender had an exclusion on `C:\lab` for this test, so the run says nothing about whether Defender would block the dump on a normal host.
 

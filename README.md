@@ -10,22 +10,22 @@ I'm a security engineer with 5+ years of experience in detection engineering, th
 |---|---|---|---|---|---|
 | [LSASS Memory Dump via comsvcs.dll MiniDump](detections/endpoint/windows/lsass-dump-comsvcs-minidump.yml) | T1003.001 | Credential Access | Windows | High | Validated |
 | [Office Application Spawning Encoded PowerShell](detections/endpoint/windows/office-spawns-encoded-powershell.yml) | T1059.001, T1204.002 | Execution | Windows | High | Draft |
-| [Scheduled Task Created with User-Writable Path or Script Host](detections/endpoint/windows/schtasks-create-suspicious-action.yml) | T1053.005 | Persistence | Windows | Medium | Draft |
+| [Scheduled Task Created with User-Writable Path or Script Host](detections/endpoint/windows/schtasks-create-suspicious-action.yml) | T1053.005 | Persistence | Windows | Medium | Validated |
 | [macOS launchctl Loading a Job from a Temporary or Shared Path](detections/endpoint/macos/macos-launchctl-load-from-temp.yml) | T1543.001, T1543.004 | Persistence | macOS | Medium | Draft |
 | [Windows Event Log Cleared via wevtutil or PowerShell](detections/endpoint/windows/windows-event-log-cleared.yml) | T1070.001 | Defense Evasion | Windows | High | Validated |
 | [Windows Event Log Cleared (Security EID 1102 or System EID 104)](detections/endpoint/windows/windows-audit-log-cleared-event.yml) | T1070.001 | Defense Evasion | Windows | High | Validated |
 | [AWS CloudTrail Logging Stopped or Modified](detections/cloud/aws/aws-cloudtrail-logging-disabled.yml) | T1562.008 | Defense Evasion | AWS | High | Draft |
-| [PsExec Service Installed on Host](detections/endpoint/windows/psexec-service-installed.yml) | T1021.002, T1569.002 | Lateral Movement | Windows | Medium | Draft |
+| [PsExec Service Installed on Host](detections/endpoint/windows/psexec-service-installed.yml) | T1021.002, T1569.002 | Lateral Movement | Windows | Medium | Validated |
 | [Volume Shadow Copies Deleted via vssadmin or wmic](detections/endpoint/windows/shadow-copy-deletion.yml) | T1490 | Impact | Windows | High | Validated |
-| [Microsoft Defender Real-Time Protection Disabled or Exclusions Added via PowerShell](detections/endpoint/windows/defender-tampering.yml) | T1562.001 | Defense Evasion | Windows | High | Draft |
+| [Microsoft Defender Real-Time Protection Disabled or Exclusions Added via PowerShell](detections/endpoint/windows/defender-tampering.yml) | T1562.001 | Defense Evasion | Windows | High | Validated |
 | [Local User Created or Added to Administrators Group via net.exe](detections/endpoint/windows/new-local-admin-account.yml) | T1136.001, T1098 | Persistence | Windows | Medium | Validated |
 | [AWS Root Account Activity](detections/cloud/aws/aws-root-account-usage.yml) | T1078.004 | Initial Access / Persistence | AWS | High | Draft |
 | [AWS AdministratorAccess Policy Attached to User, Role or Group](detections/cloud/aws/aws-iam-administrator-policy-attached.yml) | T1098.003 | Privilege Escalation | AWS | High | Draft |
 | [AWS S3 Public Access Block Removed or Bucket ACL Opened to Everyone](detections/cloud/aws/aws-s3-public-access-exposure.yml) | T1530 (approximate) | Collection | AWS | High | Draft |
 | [Microsoft 365 Inbox Rule or Mailbox Forwarding to External Address](detections/cloud/m365/m365-inbox-forwarding-rule.yml) | T1114.003 | Collection | Microsoft 365 | High | Draft |
-| [PowerShell Download Cradle (Download and Execute in Memory)](detections/endpoint/windows/powershell-download-cradle.yml) | T1059.001, T1105 | Execution | Windows | High | Draft |
-| [Certutil Used to Download a File from a URL](detections/endpoint/windows/certutil-url-download.yml) | T1105 | Command and Control | Windows | Medium | Draft |
-| [Registry Hive Export of SAM, SYSTEM or SECURITY via reg.exe](detections/endpoint/windows/registry-hive-save-credential-theft.yml) | T1003.002 | Credential Access | Windows | High | Draft |
+| [PowerShell Download Cradle (Download and Execute in Memory)](detections/endpoint/windows/powershell-download-cradle.yml) | T1059.001, T1105 | Execution | Windows | High | Validated |
+| [Certutil Used to Download a File from a URL](detections/endpoint/windows/certutil-url-download.yml) | T1105 | Command and Control | Windows | Medium | Validated |
+| [Registry Hive Export of SAM, SYSTEM or SECURITY via reg.exe](detections/endpoint/windows/registry-hive-save-credential-theft.yml) | T1003.002 | Credential Access | Windows | High | Validated |
 | [Linux Bash Reverse Shell via /dev/tcp](detections/endpoint/linux/linux-bash-reverse-shell.yml) | T1059.004 | Execution | Linux | High | Draft |
 | [Web Proxy Request to a Tunneling Service](detections/network/proxy/proxy-tunneling-service-access.yml) | T1572 | Command and Control | Web proxy | Medium | Draft |
 | [Web Proxy Request from a Command-Line Scripting Tool](detections/network/proxy/proxy-scripting-tool-user-agent.yml) | T1071.001 | Command and Control | Web proxy | Low | Draft |

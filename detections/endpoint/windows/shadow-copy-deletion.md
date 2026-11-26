@@ -51,6 +51,7 @@ Treat a hit as possible ransomware in progress until shown otherwise, because de
 |---|---|---|
 | Attack | `vssadmin delete shadows /all /quiet` | Fired (1 hit), 2026-11-26 16:36:09 UTC. Image `C:\Windows\system32\vssadmin.exe` |
 | Benign control | `vssadmin list shadows` | No hit |
+| Benign control | `vssadmin list writers` | No hit |
 
 The rule matches the process launch, so it fires whether or not any shadow copies existed on the VM.
 

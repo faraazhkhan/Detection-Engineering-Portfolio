@@ -8,12 +8,15 @@ How the rules marked Validated were tested.
 - Sysmon with the SwiftOnSecurity configuration. It provides process creation events (Event ID 1) with `Image`, `OriginalFileName`, `ParentImage` and `CommandLine`.
 - Chainsaw (WithSecure) with its `sigma-event-logs-all.yml` mapping, used to run the Sigma rules against exported event logs.
 - Defender exclusions on the lab folders, so the test files were not deleted. Results therefore say nothing about Defender's own detections.
+- For the certutil test only, Defender real-time and tamper protection were switched off, because Defender blocked the command from starting. See that rule's write-up.
 
 ## Method
-1. Run each benign control first, then the simulated technique, in an elevated PowerShell or cmd session.
+1. Run each benign control first, then the simulated technique, in an elevated PowerShell session.
 2. Export the logs: `wevtutil epl "Microsoft-Windows-Sysmon/Operational" sysmon.evtx`, and the same for System and Security.
 3. Run the rules: `chainsaw hunt <evtx folder> -s <rules folder> --mapping mappings/sigma-event-logs-all.yml`.
 4. Record which rules fired, with timestamps and command lines, in each rule's write-up. A rule is marked Validated only if it fired on the simulated technique.
+
+PowerShell tests were launched as `powershell -c "..."`, because a cmdlet typed into an already-open session creates no process creation event.
 
 The techniques were run by hand from the commands listed in each write-up. Atomic Red Team was installed on the VM but its tests were not used for these results.
 

@@ -43,6 +43,8 @@ Process-based only. It sees the command that tries to clear logs, not proof that
 | Attack | `wevtutil cl Application` | Fired, 2026-11-26 16:37:03 UTC |
 | Attack | `wevtutil cl Security` | Fired, 2026-11-26 16:37:18 UTC. Parent `powershell.exe`, integrity level High |
 | Benign control | `wevtutil qe Application /c:1` (read one event) | No hit |
+| Benign control | `wevtutil gl Application` (read log settings) | No hit |
+| Benign control | `wevtutil el` (list logs) | No hit |
 
 Sample matching event (Sysmon Event ID 1): `CommandLine: "C:\Windows\system32\wevtutil.exe" cl Security`.
 

@@ -8,7 +8,7 @@
 | **Log source** | Windows System log, Service Control Manager event 7045 |
 | **Required fields** | EventID, ServiceName, ImagePath |
 | **Rule file** | [`psexec-service-installed.yml`](./psexec-service-installed.yml) |
-| **Status** | Draft. Not yet validated in a lab. |
+| **Status** | Validated (2026-11-26). Fired on the simulated technique in a lab. See Validation results. |
 
 ## What it detects
 Detects installation of the PSEXESVC service, which appears on a remote host when PsExec is used to execute commands, often during lateral movement.
@@ -22,8 +22,6 @@ System log event 7045 ("A service was installed in the system", written by the S
 
 ## How to test
 In a two-VM lab, run PsExec from one host against the other (for example `psexec \\target cmd`), then check the System log on the target for event 7045. Atomic Red Team T1569.002 also covers PsExec-style execution.
-
-Once validated, record the date, the tool used, and a sample of the matching event in the results section below.
 
 ## Expected false positives and tuning
 - Administrators and IT teams that use PsExec for remote management.
@@ -41,7 +39,14 @@ Event 7045 shows that a service was installed on the target, but not who pushed 
 - Named pipe activity for the `psexesvc` pipe (Sysmon Events 17 and 18, if configured).
 
 ## Validation results
-_Not yet run._
+**Validated on 2026-11-26** in the lab described in [docs/lab-setup.md](../../../docs/lab-setup.md). The commands below were run by hand in an elevated PowerShell session on the test VM. The System log were then exported and the rule was run against them with Chainsaw.
+
+| Test | Command | Result |
+|---|---|---|
+| Attack | `sc.exe create PSEXESVC binPath= C:\Windows\System32\notepad.exe` | Fired on System Event ID 7045 (service installed), 2026-11-26 17:14:32 UTC |
+| Benign control | `sc.exe create LabBenign binPath= C:\Windows\System32\notepad.exe` | No hit |
+
+This rule reads the System log, so the match has no command line. It matches the service name `PSEXESVC`, so it checks the name only; the test used a service created by hand, not an actual PsExec session.
 
 ## References
 - https://attack.mitre.org/techniques/T1021/002/
